@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শারদীয়া দুর্গাপূজা MCQ প্রতিযোগিতা</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff5722; /* Deep Orange - Festive */
+            --secondary-color: #ffc107; /* Amber - Gold-like */
+            --accent-color: #4caf50; /* Green for success/highlights */
+            --text-color-dark: #333;
+            --text-color-light: #fdfdfd;
+            --bg-overlay-dark: rgba(0, 0, 0, 0.75); /* Slightly darker overlay */
+            --bg-overlay-light: rgba(255, 255, 255, 0.95); /* Lighter, more opaque */
+            --border-radius-base: 12px;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+            --shadow-deep: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            margin: 0;
+            padding: 0;
+            background:
+            color: var(--text-color-dark);
+            line-height: 1.6;
+        }
+        .header {
+            background-color: var(--bg-overlay-dark);
+            color: var(--text-color-light);
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: var(--shadow-deep);
+            position: relative;
+            overflow: hidden; /* For pseudo-elements */
+        }
+        .header::before { /* Decorative element */
+            content: '🪔';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+            font-size: 3em;
+            opacity: 0.7;
+        }
+        .header::after { /* Decorative element */
+            content: '🔔';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%) rotate(15deg);
+            font-size: 3em;
+            opacity: 0.7;
+        }
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            margin: 0;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 1.3em;
+            margin-top: 10px;
+            color: var(--text-color-light);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: var(--bg-overlay-light);
+            border-radius: var(--border-radius-base);
+            box-shadow: var(--shadow-deep);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            border-bottom: 3px double var(--secondary-color); /* Double line border */
+            display: inline-block;
+            padding-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .prize-info {
+            background: linear-gradient(45deg, var(--primary-color), #ff8a65); /* Gradient background */
+            color: var(--text-color-light);
+            padding: 25px;
+            border-radius: var(--border-radius-base);
+            margin-bottom: 35px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            border: 2px solid var(--secondary-color); /* Border for emphasis */
+            position: relative;
+        }
+        .prize-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-top: 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            color: var(--secondary-color);
+        }
+        .prize-info p {
+            font-size: 1.2em;
+            margin: 8px 0;
+        }
+        .prize-info p:first-of-type {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        .form-section input {
+            width: calc(100% - 24px); /* Account for padding */
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .form-section input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+            outline: none;
+        }
+        .mcq-question {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.2s ease-in-out;
+        }
+        .mcq-question:hover {
+            transform: translateY(-5px);
+        }
+        .mcq-question p {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .mcq-options label {
+            display: flex; /* Use flexbox for better alignment */
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px 12px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+        .mcq-options label:hover {
+            background-color: #fff3e0; /* Light hover background */
+        }
+        .mcq-options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2); /* Slightly larger radio buttons */
+            accent-color: var(--primary-color); /* Custom color for radio button */
+        }
+        .submit-btn {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: var(--shadow-light);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: block; /* Make button full width */
+            width: 100%; /* Full width */
+            font-weight: bold;
+        }
+        .submit-btn:hover {
+            background: #e64a19; /* Darker on hover */
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-deep);
+        }
+        .share-section {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        .share-section p {
+            font-size: 1.1em;
+            color: var(--text-color-dark);
+            margin-bottom: 15px;
+        }
+        .social-icons a {
+            font-size: 2.8em; /* Larger icons */
+            color: #25D366; /* WhatsApp Green */
+            margin: 0 15px;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+        .footer {
+            background: var(--bg-overlay-dark);
+            color: var(--text-color-light);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>শারদীয়া দুর্গাপূজা MCQ প্রতিযোগিতা</h1>
+        <p>জিতে নিন ২০০০ টাকা পুরস্কার! 🏆</p>
+    </header>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'cd1fc97dcbab73614362916556557ca3',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+         <script type="text/javascript" src="//www.highperformanceformat.com/cd1fc97dcbab73614362916556557ca3/invoke.js"></script>
+    <div class="container">
+        <div class="prize-info">
+            <h2>🏆 দারুণ সুযোগ! 🏆</h2>
+            <p>পুরস্কার: ২০০০ টাকা</p>
+            <p>বিজয়ী সংখ্যা: ১০০ জন</p>
+            <p><i class="fas fa-hand-point-right"></i> দ্রুত অংশ নিন এবং আপনার ভাগ্য পরীক্ষা করুন!</p>
+        </div>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'aace65f4c73081a1abedbe3104cb5710',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/aace65f4c73081a1abedbe3104cb5710/invoke.js"></script>
+        <h2 class="section-title"><i class="fas fa-user-circle"></i> প্রতিযোগীর তথ্য দিন</h2>
+        <form id="quizForm">
+            <div class="form-section">
+                <input type="text" name="name" placeholder="আপনার নাম লিখুন" required>
+                <input type="email" name="email" placeholder="ইমেইল লিখুন" required>
+                <input type="tel" name="phone" placeholder="মোবাইল নম্বর লিখুন" required>
+            </div>
+
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> প্রশ্নমালা</h2>
+
+            <!-- Question 1 -->
+            <div class="mcq-question">
+                <p>১. দুর্গাপূজা মূলত কোন দেবীর পূজা?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q1" value="a" required> (ক) লক্ষ্মী</label>
+                    <label><input type="radio" name="q1" value="b"> (খ) সরস্বতী</label>
+                    <label><input type="radio" name="q1" value="c"> (গ) দুর্গা</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q1" value="d"> (ঘ) কালী</label>
+                </div>
+            </div>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '3b6245d24caf423da014709ff2c250c2',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/3b6245d24caf423da014709ff2c250c2/invoke.js"></script>
+            <!-- Question 2 -->
+            <div class="mcq-question">
+                <p>২. দুর্গা পূজা কোন মাসে অনুষ্ঠিত হয়?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q2" value="a" required> (ক) চৈত্র</label>
+                    <label><input type="radio" name="q2" value="b"> (খ) কার্তিক</label>
+                    <label><input type="radio" name="q2" value="c"> (গ) আশ্বিন</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q2" value="d"> (ঘ) ফাল্গুন</label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="mcq-question">
+                <p>৩. দেবী দুর্গার কয়টি হাত?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q3" value="a" required> (ক) ৪টি</label>
+                    <label><input type="radio" name="q3" value="b"> (খ) ৮টি</label>
+                    <label><input type="radio" name="q3" value="c"> (গ) ১০টি</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q3" value="d"> (ঘ) ১২টি</label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="mcq-question">
+                <p>৪. দুর্গার বাহন কী?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q4" value="a" required> (ক) হাতি</label>
+                    <label><input type="radio" name="q4" value="b"> (খ) সিংহ</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q4" value="c"> (গ) বাঘ</label>
+                    <label><input type="radio" name="q4" value="d"> (ঘ) ঘোড়া</label>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="mcq-question">
+                <p>৫. দেবী দুর্গা কাকে বধ করেছিলেন?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q5" value="a" required> (ক) রাবণ</label>
+                    <label><input type="radio" name="q5" value="b"> (খ) মহিষাসুর</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q5" value="c"> (গ) কংস</label>
+                    <label><input type="radio" name="q5" value="d"> (ঘ) হিরণ্যকশিপু</label>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="mcq-question">
+                <p>৬. দুর্গা পূজার সময় কোন ফুল বিশেষভাবে ব্যবহৃত হয়?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q6" value="a" required> (ক) গোলাপ</label>
+                    <label><input type="radio" name="q6" value="b"> (খ) পদ্ম</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q6" value="c"> (গ) জবা</label>
+                    <label><input type="radio" name="q6" value="d"> (ঘ) রজনীগন্ধা</label>
+                </div>
+            </div>
+
+            <script type="text/javascript">
+	atOptions = {
+		'key' : 'bab52150da6f77a282d7953074bac9cb',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/bab52150da6f77a282d7953074bac9cb/invoke.js"></script><!-- Question 7 -->
+            <div class="mcq-question">
+                <p>৭. দুর্গা পূজার কোন দিনে কুমারী পূজা অনুষ্ঠিত হয়?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q7" value="a" required> (ক) ষষ্ঠী</label>
+                    <label><input type="radio" name="q7" value="b"> (খ) সপ্তমী</label>
+                    <label><input type="radio" name="q7" value="c"> (গ) অষ্টমী</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q7" value="d"> (ঘ) নবমী</label>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="mcq-question">
+                <p>৮. দেবী দুর্গার সাথে আর কোন দেবদেবী পূজা পান?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q8" value="a" required> (ক) শিব ও পার্বতী</label>
+                    <label><input type="radio" name="q8" value="b"> (খ) লক্ষ্মী, সরস্বতী, গণেশ, কার্তিক</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q8" value="c"> (গ) ব্রহ্মা ও বিষ্ণু</label>
+                    <label><input type="radio" name="q8" value="d"> (ঘ) কৃষ্ণ ও রাধা</label>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="mcq-question">
+                <p>৯. 'শারদীয়া' কথাটির অর্থ কী?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q9" value="a" required> (ক) শীতকালীন</label>
+                    <label><input type="radio" name="q9" value="b"> (খ) গ্রীষ্মকালীন</label>
+                    <label><input type="radio" name="q9" value="c"> (গ) শরৎকালীন</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q9" value="d"> (ঘ) বসন্তকালীন</label>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="mcq-question">
+                <p>১০. দুর্গা পূজার শেষ দিনটি কী নামে পরিচিত?</p>
+                <div class="mcq-options">
+                    <label><input type="radio" name="q10" value="a" required> (ক) নবমী</label>
+                    <label><input type="radio" name="q10" value="b"> (খ) বিজয়াদশমী</label> <!-- Correct Answer -->
+                    <label><input type="radio" name="q10" value="c"> (গ) কোজাগরী</label>
+                    <label><input type="radio" name="q10" value="d"> (ঘ) লক্ষ্মী পূজা</label>
+                </div>
+            </div>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '27cadf26f25ac77219dbf0a56ece198c',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/27cadf26f25ac77219dbf0a56ece198c/invoke.js"></script>
+            <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i> উত্তর জমা দিন</button>
+        </form>
+
+        <div class="share-section">
+            <p>বন্ধুদের সাথে শেয়ার করুন: <i class="fas fa-share-alt"></i></p>
+            <div class="social-icons">
+                <a href="#" id="shareWhatsapp" target="_blank" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><i class="fas fa-copyright"></i> ২০২৪ শারদীয়া দুর্গাপূজা প্রতিযোগিতা</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const pageUrl = encodeURIComponent(window.location.href);
+            const shareText = encodeURIComponent("শারদীয়া দুর্গাপূজা MCQ প্রতিযোগিতায় অংশ নিন এবং ২০০০ টাকা পুরস্কার জেতার সুযোগ পান! এখনই আপনার জ্ঞান পরীক্ষা করুন: ");
+            document.getElementById('shareWhatsapp').href = `https://api.whatsapp.com/send?text=${shareText}%20${pageUrl}`;
+
+            document.getElementById('quizForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Here you would typically send the form data to a server
+                // For demonstration, we'll just show an alert
+                alert("✅ আপনার উত্তর সফলভাবে জমা দেওয়া হয়েছে! আমাদের দল বিজয়ীদের সাথে যোগাযোগ করবে। শুভকামনা!");
+                this.reset(); // Reset the form after submission
+            });
+        });
+    </script>
+</body>
+</html>
